@@ -1,43 +1,9 @@
-import { ArrowUp, ArrowUpRight, Download } from "lucide-react";
-import { Label } from "./navigation";
-import { github } from "../lib/content";
-export default function Contact() {
-  return (
-    <section className="scene story" id="contact">
-      <Label n="06">Contact</Label>
-      <div className="contact-body">
-        <h2>
-          The next
-          <br />
-          thing we build
-          <br />
-          <span>starts here.</span>
-        </h2>
-        <div className="contact-links">
-          <a href={github} target="_blank" rel="noreferrer">
-            GitHub <ArrowUpRight />
-          </a>
-          <a
-            href="https://www.linkedin.com/search/results/people/?keywords=Shaurya%20Vishwakarma"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Find me on LinkedIn <ArrowUpRight />
-          </a>
-          <span>
-            Email <small>NOT LISTED</small>
-          </span>
-          <a href="/shaurya-vishwakarma.pdf" download>
-            Download résumé <Download />
-          </a>
-        </div>
-      </div>
-      <footer>
-        <small>© SHAURYA VISHWAKARMA</small>
-        <a href="#index">
-          Back to index <ArrowUp size={15} />
-        </a>
-      </footer>
-    </section>
-  );
-}
+import { ArrowUp, ArrowUpRight, Download } from 'lucide-react';
+import { Label } from './navigation';
+import { portfolio } from '../lib/content';
+export default function Contact(){return <section className="scene story" id="contact"><Label n="06">Contact</Label><div className="contact-body"><h2>Let&apos;s build<br/>something<br/><span>meaningful.</span></h2><div className="contact-links">
+{portfolio.email?<a href={`mailto:${portfolio.email}`}>Email <ArrowUpRight/></a>:<span>Email <small>ADDRESS TO BE ADDED</small></span>}
+<a href={portfolio.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight/></a>
+{portfolio.linkedin?<a href={portfolio.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight/></a>:<span>LinkedIn <small>PROFILE TO BE ADDED</small></span>}
+{portfolio.resume?<a href={portfolio.resume} download>Download résumé <Download/></a>:<span>Résumé <small>TO BE ADDED</small></span>}
+</div></div><footer><small>© SHAURYA VISHWAKARMA · {portfolio.location}</small><a href="#index">Back to top <ArrowUp size={15}/></a></footer></section>}

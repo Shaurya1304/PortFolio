@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Label } from "./navigation";
-import { projects, github } from "../lib/content";
+import { projects } from "../lib/content";
 function Diagram({ index }: { index: number }) {
   return (
     <div className={"diagram d" + index} aria-hidden="true">
@@ -13,7 +13,7 @@ function Diagram({ index }: { index: number }) {
         </div>
       ) : index === 1 ? (
         <div className="docs">
-          {["INPUT", "RETRIEVE", "CONTEXT", "ANSWER"].map((x, i) => (
+          {["DOCUMENT", "CHUNKS", "RETRIEVE", "CONTEXT"].map((x, i) => (
             <i key={x} style={{ "--i": i } as React.CSSProperties}>
               <b>0{i + 1}</b>
               {x}
@@ -24,12 +24,9 @@ function Diagram({ index }: { index: number }) {
         </div>
       ) : (
         <div className="academic">
-          {[36, 52, 44, 68, 84, 100].map((h, i) => (
-            <i
-              key={i}
-              style={{ height: h + "%", "--i": i } as React.CSSProperties}
-            />
-          ))}
+          <div className="academic-heading"><span>CLASSROOM COMPANION</span><b>ScholarAI</b></div>
+          {['Test generation','Assignment evaluation','Identify weak areas','Study resources'].map((label, i) => <i key={label}><span>0{i+1}</span>{label}<b>↗</b></i>)}
+          <small>CONCEPTUAL VISUALIZATION / NOT A SCREENSHOT</small>
         </div>
       )}
     </div>
@@ -53,14 +50,8 @@ export default function Projects() {
                   ))}
                 </div>
                 <div className="project-links">
-                  <a
-                    href={github + "?tab=repositories"}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    GitHub profile <ArrowUpRight size={15} />
-                  </a>
-                  <small>DEMO / COMING SOON</small>
+                  {p.github ? <a href={p.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a> : <small>GITHUB / TO BE ADDED</small>}
+                  {p.demo ? <a href={p.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15}/></a> : <small>DEMO / TO BE ADDED</small>}
                 </div>
               </div>
               <div className="visual">

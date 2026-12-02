@@ -18,17 +18,7 @@ export default function Experience() {
     const nodes = Array.from(
       main.current!.querySelectorAll<HTMLElement>(".scene"),
     );
-    const ctx = gsap.context(() => {
-      nodes.forEach((n, i) =>
-        ScrollTrigger.create({
-          trigger: n,
-          start: "top center",
-          end: "bottom center",
-          onEnter: () => setActive(i),
-          onEnterBack: () => setActive(i),
-        }),
-      );
-    }, main);
+
     mm.add(
       {
         motion: "(prefers-reduced-motion: no-preference)",
@@ -37,7 +27,10 @@ export default function Experience() {
       },
       (context) => {
         const { motion, mobile } = context.conditions!;
-        if (!motion) return;
+        if (!motion) {
+          nodes.forEach((node, i) => ScrollTrigger.create({ trigger: node, start: 'top center', end: 'bottom center', onEnter: () => setActive(i), onEnterBack: () => setActive(i) }));
+          return;
+        }
         const lenis = new Lenis({ duration: 0.8, anchors: false });
         const tick = (time: number) => lenis.raf(time * 1000);
         gsap.ticker.add(tick);
@@ -63,6 +56,7 @@ export default function Experience() {
                 if (s.isActive) setActive(i);
               },
               onUpdate: (s) => {
+                if (s.isActive) setActive(i);
                 node.dataset.progress = String(s.progress);
                 node.style.setProperty("--p", String(s.progress));
                 if (i === 1) node.dispatchEvent(new Event("draw"));
@@ -72,7 +66,7 @@ export default function Experience() {
           jumps[node.id] = tl.scrollTrigger!;
           if (i === 0) {
             tl.to(
-              q(".hero-actions,.tagline,.eyebrow"),
+              q(".hero-actions,.hero-intro,.tagline,.eyebrow"),
               { opacity: 0, y: -20, duration: 0.35 },
               0,
             )
@@ -102,13 +96,13 @@ export default function Experience() {
           } else if (i === 2) {
             tl.fromTo(
               q(".word"),
-              { opacity: 0.24 },
+              { opacity: 0.65 },
               { opacity: 1, stagger: 0.09, duration: 0.45 },
             );
           } else if (i === 3) {
             tl.fromTo(
               q(".skill-list article"),
-              { opacity: 0.32, x: 15 },
+              { opacity: 0.7, x: 15 },
               { opacity: 1, x: 0, stagger: 0.45, duration: 0.32 },
             ).to(
               q(".network"),
@@ -172,7 +166,7 @@ export default function Experience() {
           const id = a?.hash.slice(1);
           if (id && jumps[id]) {
             e.preventDefault();
-            lenis.scrollTo(jumps[id].start + 1, { immediate: true });
+            lenis.scrollTo(jumps[id].start + 1, { duration: 0.9 });
             history.replaceState(null, "", "#" + id);
             nodes.find((n) => n.id === id)?.focus({ preventScroll: true });
           }
@@ -194,7 +188,6 @@ export default function Experience() {
     );
     return () => {
       mm.revert();
-      ctx.revert();
     };
   }, []);
   return (

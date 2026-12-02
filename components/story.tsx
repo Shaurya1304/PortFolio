@@ -66,9 +66,9 @@ export function About() {
       <div className="about-copy">
         <div className="mono accent">PROFILE / SV—01</div>
         <h2>Behind the system.</h2>
-        <p>
+        <p aria-label={bio}>
           {bio.split(" ").map((w, i) => (
-            <span className="word" key={i}>
+            <span className="word" aria-hidden="true" key={i}>
               {w}{" "}
             </span>
           ))}
@@ -85,9 +85,9 @@ export function Expertise() {
       <div className="skill-layout">
         <div>
           <h2>
-            Technical
+            The tools and thinking
             <br />
-            <span>world.</span>
+            <span>behind the work.</span>
           </h2>
           <div className="network" aria-hidden="true">
             {skills.map((s, i) => (
@@ -97,12 +97,13 @@ export function Expertise() {
           </div>
         </div>
         <div className="skill-list">
-          {skills.map(([label, value], i) => (
-            <article key={label}>
+          {skills.map(([label, value, description], i) => (
+            <article key={label} tabIndex={0}>
               <small>
                 0{i + 1} / {label}
               </small>
               <h3>{value}</h3>
+              <p>{description}</p>
             </article>
           ))}
         </div>
