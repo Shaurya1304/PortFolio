@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 953 >>
+stream
+BT 1 0 0 1 54 755 Tm /F1 28 Tf (Shaurya Vishwakarma) Tj 0 -26 Td /F1 16 Tf (Computer Science Undergraduate) Tj 0 -26 Td /F1 12 Tf () Tj 0 -26 Td /F1 14 Tf (PROFILE) Tj 0 -26 Td /F1 11 Tf (Programming and problem-solving with C/C++. Interests include software) Tj 0 -26 Td /F1 11 Tf (development, artificial intelligence, deep learning and language models.) Tj 0 -26 Td /F1 12 Tf () Tj 0 -26 Td /F1 14 Tf (TECHNICAL FOCUS) Tj 0 -26 Td /F1 11 Tf (C / C++ | Statistical modeling | Deep learning | LLM fundamentals | RAG) Tj 0 -26 Td /F1 12 Tf () Tj 0 -26 Td /F1 14 Tf (SELECTED PROJECTS) Tj 0 -26 Td /F1 11 Tf (2D to 3D Reconstruction - Exploring depth and spatial geometry.) Tj 0 -26 Td /F1 11 Tf (RAG Study Assistant - Retrieving source context for grounded answers.) Tj 0 -26 Td /F1 11 Tf (ScholarAI - Assessment, feedback and personalized learning.) Tj 0 -26 Td /F1 12 Tf () Tj 0 -26 Td /F1 11 Tf (GitHub: https://github.com/Shaurya1304) Tj 0 -26 Td ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1315
+%%EOF
